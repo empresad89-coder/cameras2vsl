@@ -1,187 +1,616 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificação</title>
-  <meta name="description" content="Confirme que você não é um robô para continuar." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" />
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Não saia dessa página</title>
+<meta name="description" content="Conteúdo exclusivo +18. Acesso restrito a maiores de idade." />
+<meta name="robots" content="noindex,nofollow" />
+<meta property="og:title" content="Não saia dessa página — Conteúdo +18" />
+<meta property="og:description" content="Conteúdo exclusivo +18. Acesso restrito a maiores de idade." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     META PIXEL + CONVERSIONS API (CAPI) — Integração Completa
+     Pixel ID: 1916988783079343
+     Versão: 6.0 — Pixel (Browser) + Conversions API (CAPI)
+     Todos os eventos: PageView, ViewContent, Lead, AddToCart,
+     InitiateCheckout, AddPaymentInfo, Purchase, CompleteRegistration,
+     Contact, Subscribe + ScrollDepth, TimeOnPage, ElementClick, PageExit
+     Deduplicação por eventID + cookies _fbp/_fbc + guardas once-per-action
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+/* ──────────────────────────────────────────────
+   1. CONFIGURAÇÃO DO PIXEL E CONVERSIONS API
+   ────────────────────────────────────────────── */
+var FB_PIXEL_ID='1916988783079343';
+var FB_CAPI_TOKEN='EAAPzZCd59OLMBTGZCDJfF7z2km59OwaBb1Dc2y28Hrmdcsw0gEZAdIDLAtSdNb2RwQhiZBZBzBZCY40mSqOsosO37Kn50uFlJydzqLYcBloZCzdIuMj7rXFGKoChZB9r3p88v8ypN2lUoq17ZCkRXflkKH19SgeAQiFsZBkwSCXediBLrjHsF7t7LQSBAeWDsPwwZDZD';
+var FB_API_VERSION='v27.0';
+
+/* ──────────────────────────────────────────────
+   2. CARREGAMENTO DO SDK DO META PIXEL
+   ────────────────────────────────────────────── */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+/* ──────────────────────────────────────────────
+   3. UTILITÁRIOS — Cookies (_fbp/_fbc), Deduplicação & CAPI
+   ────────────────────────────────────────────── */
+(function(){
+  'use strict';
+
+  var _cachedFbp='';
+  var _cachedFbc='';
+
+  function getCookie(name){
+    try{
+      var match=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/([.$?*|{}()[\]\\/+^])/g,'\\$1')+'=([^;]*)'));
+      return match?decodeURIComponent(match[1]):'';
+    }catch(e){
+      return '';
+    }
+  }
+
+  function setCookie(name,value,days){
+    try{
+      var expires='';
+      if(days){
+        var d=new Date();
+        d.setTime(d.getTime()+(days*864e5));
+        expires='; expires='+d.toUTCString();
+      }
+      document.cookie=name+'='+encodeURIComponent(value)+expires+'; path=/; SameSite=Lax';
+    }catch(e){}
+  }
+
+  function getOrCreateFbp(){
+    var fbp=getCookie('_fbp')||_cachedFbp;
+    if(!fbp){
+      fbp='fb.1.'+Date.now()+'.'+Math.floor(1e9+Math.random()*9e9);
+      setCookie('_fbp',fbp,90);
+    }
+    _cachedFbp=fbp;
+    return fbp;
+  }
+
+  function getOrCreateFbc(){
+    var fbc=getCookie('_fbc')||_cachedFbc;
+    if(!fbc){
+      try{
+        var params=new URLSearchParams(window.location.search);
+        var fbclid=params.get('fbclid');
+        if(fbclid){
+          fbc='fb.1.'+Date.now()+'.'+fbclid;
+          setCookie('_fbc',fbc,90);
+        }
+      }catch(e){}
+    }
+    _cachedFbc=fbc;
+    return fbc;
+  }
+
+  // Inicializa _fbp e _fbc antes do SDK para garantir match entre Pixel e CAPI
+  getOrCreateFbp();
+  getOrCreateFbc();
+
+  // Inicialização do Meta Pixel no navegador
+  fbq('init','1916988783079343');
+
+  /** Gera um UUID v4 para servir de eventID (deduplicação browser ↔ CAPI) */
+  function generateEventID(){
+    if(typeof crypto!=='undefined'&&crypto.randomUUID){
+      return crypto.randomUUID();
+    }
+    // Fallback para navegadores mais antigos
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);
+      return v.toString(16);
+    });
+  }
+
+  function cleanParams(params){
+    var out={};
+    if(!params||typeof params!=='object')return out;
+    Object.keys(params).forEach(function(k){
+      var v=params[k];
+      if(v!==undefined&&v!==null&&v!==''){
+        out[k]=v;
+      }
+    });
+    return out;
+  }
+
+  function getTestEventCode(){
+    try{
+      return new URLSearchParams(window.location.search).get('fb_test_code')||'';
+    }catch(e){
+      return '';
+    }
+  }
+
+  /**
+   * Envia o mesmo evento para a Meta Conversions API (CAPI)
+   * com o mesmo event_id para deduplicação automática no Events Manager.
+   */
+  function sendCAPI(eventName,params,eventID){
+    if(!FB_PIXEL_ID||!FB_CAPI_TOKEN||typeof fetch!=='function')return;
+    try{
+      var userData={
+        client_user_agent: navigator.userAgent||''
+      };
+      var fbp=getOrCreateFbp();
+      var fbc=getOrCreateFbc();
+      if(fbp)userData.fbp=fbp;
+      if(fbc)userData.fbc=fbc;
+
+      var eventObj={
+        event_name: eventName,
+        event_time: Math.floor(Date.now()/1000),
+        event_id: eventID,
+        event_source_url: window.location.href,
+        action_source: 'website',
+        user_data: userData
+      };
+
+      var cleaned=cleanParams(params);
+      if(Object.keys(cleaned).length>0){
+        eventObj.custom_data=cleaned;
+      }
+
+      var payload={data:[eventObj]};
+      var testCode=getTestEventCode();
+      if(testCode){
+        payload.test_event_code=testCode;
+      }
+
+      var endpoint='https://graph.facebook.com/'+FB_API_VERSION+'/'+FB_PIXEL_ID+'/events?access_token='+encodeURIComponent(FB_CAPI_TOKEN);
+      fetch(endpoint,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),
+        keepalive:true
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  /** Dispara no Pixel (browser) e na Conversions API (CAPI) com o mesmo eventID */
+  function dispatchEvent(method,eventName,params){
+    var cleaned=cleanParams(params);
+    var eid=generateEventID();
+    fbq(method,eventName,cleaned,{eventID:eid});
+    sendCAPI(eventName,cleaned,eid);
+    return eid;
+  }
+
+  /** Registro de eventos já disparados — impede duplicatas na mesma sessão */
+  var _firedEvents={};
+
+  /**
+   * Dispara um evento padrão do Meta Pixel + CAPI UMA ÚNICA VEZ por chave.
+   * @param {string} eventName  Nome do evento (PageView, Lead, etc.)
+   * @param {Object} [params]   Parâmetros do evento
+   * @param {string} [key]      Chave de deduplicação (default = eventName)
+   */
+  function trackOnce(eventName,params,key){
+    var k=key||eventName;
+    if(_firedEvents[k])return;
+    _firedEvents[k]=true;
+    dispatchEvent('track',eventName,params);
+  }
+
+  /**
+   * Dispara um evento customizado do Meta Pixel + CAPI UMA ÚNICA VEZ por chave.
+   */
+  function trackCustomOnce(eventName,params,key){
+    var k=key||eventName;
+    if(_firedEvents[k])return;
+    _firedEvents[k]=true;
+    dispatchEvent('trackCustom',eventName,params);
+  }
+
+  /** Utilitário global para disparar qualquer evento (padrão ou customizado) no Pixel + CAPI */
+  window.fbTrackEvent=function(eventName,params,isCustom){
+    return dispatchEvent(isCustom?'trackCustom':'track',eventName,params);
+  };
+
+  /* ──────────────────────────────────────────────
+     4. EVENTOS PADRÃO — Disparo Automático
+     ────────────────────────────────────────────── */
+
+  /** 4.1 PageView — dispara imediatamente no carregamento */
+  trackOnce('PageView');
+
+  /** 4.2 ViewContent — informações da página atual */
+  trackOnce('ViewContent',{
+    content_name: document.title,
+    content_category: 'landing_page',
+    content_type: 'product',
+    content_ids: [window.location.pathname||'/']
+  });
+
+  /** 4.3 Lead — dispara quando o usuário visualiza a seção CTA */
+  function initLeadTracking(){
+    if(!('IntersectionObserver' in window))return;
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          trackOnce('Lead',{
+            content_name: 'CTA Section Visible',
+            content_category: 'landing_page'
+          });
+          observer.disconnect();
+        }
+      });
+    },{threshold:0.5});
+
+    var cta=document.querySelector('.cta-text, .sub');
+    if(cta){
+      observer.observe(cta);
+    }else{
+      document.addEventListener('DOMContentLoaded',function(){
+        var ctaEl=document.querySelector('.cta-text, .sub');
+        if(ctaEl)observer.observe(ctaEl);
+      });
+    }
+  }
+  initLeadTracking();
+
+  /** 4.4 InitiateCheckout — dispara no clique em links externos / botões CTA */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('a[href],button,[role="button"]');
+    if(!el)return;
+    var href=el.href||'';
+    var isExternal=href&&href.indexOf(location.hostname)===-1&&href.indexOf('http')===0;
+    var isCTA=el.closest('.cta-text, .sub')||
+              el.classList.contains('cta')||
+              el.hasAttribute('data-checkout');
+
+    if(isExternal||isCTA){
+      trackOnce('InitiateCheckout',{
+        content_name: (el.innerText||'').trim().substring(0,100),
+        content_category: 'landing_page',
+        content_ids: href?[href]:undefined
+      },'InitiateCheckout_'+(href||(el.innerText||'').trim()));
+    }
+  });
+
+  /* ──────────────────────────────────────────────
+     5. EVENTOS TRANSACIONAIS — Funções Auxiliares
+        (Chamadas manualmente em páginas de carrinho/confirmação)
+     ────────────────────────────────────────────── */
+
+  /**
+   * 5.1 AddToCart — chamar quando o usuário adicionar um item ao carrinho
+   * @param {Object} data
+   * @param {string}   data.content_name  Nome do produto
+   * @param {string}   data.content_id    ID do produto
+   * @param {string}   data.content_type  Tipo (ex.: 'product')
+   * @param {number}   data.value         Valor do item
+   * @param {string}   data.currency      Moeda (ex.: 'BRL')
+   */
+  window.fbTrackAddToCart=function(data){
+    data=data||{};
+    var key='AddToCart_'+(data.content_id||data.content_name||'default');
+    trackOnce('AddToCart',{
+      content_name:  data.content_name  || '',
+      content_ids:   data.content_id    ? [String(data.content_id)] : undefined,
+      content_type:  data.content_type  || 'product',
+      value:         data.value         || 0,
+      currency:      data.currency      || 'BRL'
+    },key);
+  };
+
+  /**
+   * 5.2 Purchase — chamar na página de confirmação de compra
+   * @param {Object} data
+   * @param {string}   data.content_name  Nome do produto
+   * @param {string}   data.content_id    ID do produto
+   * @param {string}   data.content_type  Tipo (ex.: 'product')
+   * @param {number}   data.value         Valor total da compra  ★ OBRIGATÓRIO
+   * @param {string}   data.currency      Moeda (ex.: 'BRL')     ★ OBRIGATÓRIO
+   * @param {number}   [data.num_items]   Quantidade de itens
+   */
+  window.fbTrackPurchase=function(data){
+    data=data||{};
+    var key='Purchase_'+(data.content_id||data.content_name||Date.now());
+    trackOnce('Purchase',{
+      content_name:  data.content_name  || '',
+      content_ids:   data.content_id    ? [String(data.content_id)] : undefined,
+      content_type:  data.content_type  || 'product',
+      value:         data.value         || 0,
+      currency:      data.currency      || 'BRL',
+      num_items:     data.num_items     || 1
+    },key);
+  };
+
+  /**
+   * 5.3 AddPaymentInfo — chamar quando o usuário adicionar dados de pagamento
+   * @param {Object} data
+   * @param {string}   data.content_name   Nome do produto / plano
+   * @param {string}   data.content_id     ID do produto
+   * @param {number}   data.value          Valor
+   * @param {string}   data.currency       Moeda (ex.: 'BRL')
+   */
+  window.fbTrackAddPaymentInfo=function(data){
+    data=data||{};
+    var key='AddPaymentInfo_'+(data.content_id||data.content_name||'default');
+    trackOnce('AddPaymentInfo',{
+      content_name:  data.content_name  || '',
+      content_ids:   data.content_id    ? [String(data.content_id)] : undefined,
+      content_category: data.content_category || 'payment',
+      value:         data.value         || 0,
+      currency:      data.currency      || 'BRL'
+    },key);
+  };
+
+  /**
+   * 5.4 CompleteRegistration — chamar quando o usuário completar um registro
+   * @param {Object} data
+   * @param {string}   data.content_name  Nome do formulário / registro
+   * @param {string}   data.status        Status (ex.: 'completed')
+   * @param {number}   data.value         Valor atribuído ao registro
+   * @param {string}   data.currency      Moeda (ex.: 'BRL')
+   */
+  window.fbTrackCompleteRegistration=function(data){
+    data=data||{};
+    var key='CompleteRegistration_'+(data.content_name||'default');
+    trackOnce('CompleteRegistration',{
+      content_name:  data.content_name  || '',
+      status:        data.status        || 'completed',
+      value:         data.value         || 0,
+      currency:      data.currency      || 'BRL'
+    },key);
+  };
+
+  /**
+   * 5.5 Contact — chamar quando o usuário iniciar contato
+   * @param {Object} data
+   * @param {string}   data.content_name  Método de contato (whatsapp, email, etc.)
+   * @param {string}   data.content_category  Categoria
+   */
+  window.fbTrackContact=function(data){
+    data=data||{};
+    var key='Contact_'+(data.content_name||'default');
+    trackOnce('Contact',{
+      content_name:     data.content_name     || '',
+      content_category: data.content_category || 'contact'
+    },key);
+  };
+
+  /**
+   * 5.6 Subscribe — chamar quando o usuário assinar um plano / newsletter
+   * @param {Object} data
+   * @param {string}   data.content_name  Nome do plano / assinatura
+   * @param {string}   data.content_id    ID do plano
+   * @param {number}   data.value         Valor da assinatura
+   * @param {string}   data.currency      Moeda (ex.: 'BRL')
+   * @param {string}   data.predicted_ltv LTV previsto (opcional)
+   */
+  window.fbTrackSubscribe=function(data){
+    data=data||{};
+    var key='Subscribe_'+(data.content_id||data.content_name||'default');
+    trackOnce('Subscribe',{
+      content_name:  data.content_name  || '',
+      content_ids:   data.content_id    ? [String(data.content_id)] : undefined,
+      value:         data.value         || 0,
+      currency:      data.currency      || 'BRL',
+      predicted_ltv: data.predicted_ltv || 0
+    },key);
+  };
+
+  /* ──────────────────────────────────────────────
+     6. TRACKING AVANÇADO (Eventos Customizados)
+     ────────────────────────────────────────────── */
+
+  /** 6.1 Scroll Depth (25%, 50%, 75%, 100%) */
+  (function(){
+    var scrollFired={};
+    window.addEventListener('scroll',function(){
+      var h=document.documentElement,b=document.body;
+      var st=h.scrollTop||b.scrollTop;
+      var sh=(h.scrollHeight||b.scrollHeight)-h.clientHeight;
+      if(sh<=0)return;
+      var pct=Math.round(st/sh*100);
+      [25,50,75,100].forEach(function(m){
+        if(pct>=m&&!scrollFired[m]){
+          scrollFired[m]=true;
+          trackCustomOnce('ScrollDepth',{percent:m},'ScrollDepth_'+m);
+        }
+      });
+    },{passive:true});
+  })();
+
+  /** 6.2 Tempo na página (30s, 60s, 120s) */
+  [30,60,120].forEach(function(sec){
+    setTimeout(function(){
+      trackCustomOnce('TimeOnPage',{seconds:sec},'TimeOnPage_'+sec);
+    },sec*1000);
+  });
+
+  /** 6.3 Cliques em qualquer link ou botão */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('a,button,[role="button"]');
+    if(el){
+      dispatchEvent('trackCustom','ElementClick',{
+        tag:el.tagName,
+        text:(el.innerText||'').trim().substring(0,100),
+        href:el.href||''
+      });
+    }
+  });
+
+  /** 6.4 Saída da página (pagehide + beforeunload com guarda única) */
+  function firePageExit(){
+    trackCustomOnce('PageExit',{
+      timeSpent:Math.round(performance.now()/1000)
+    },'PageExit');
+  }
+  window.addEventListener('pagehide',firePageExit);
+  window.addEventListener('beforeunload',firePageExit);
+
+  /* ──────────────────────────────────────────────
+     7. AUTO-DETECÇÃO VIA QUERY STRING
+        Dispara eventos automaticamente se a URL contiver
+        parâmetros correspondentes.
+
+        Exemplos:
+        ?purchase=1&value=97&currency=BRL
+        ?event=addpaymentinfo&value=97&currency=BRL
+        ?event=completeregistration
+        ?event=contact&method=whatsapp
+        ?event=subscribe&value=29.90&currency=BRL
+        ?fb_test_code=TEST12345  (para testar CAPI no Events Manager)
+     ────────────────────────────────────────────── */
+  (function(){
+    var params=new URLSearchParams(window.location.search);
+    var ev=(params.get('event')||'').toLowerCase();
+
+    /* Purchase */
+    if(params.get('purchase')==='1'||ev==='purchase'){
+      window.fbTrackPurchase({
+        content_name: params.get('product')   || document.title,
+        content_id:   params.get('product_id')|| '',
+        value:        parseFloat(params.get('value'))||0,
+        currency:     params.get('currency')  || 'BRL',
+        num_items:    parseInt(params.get('qty'),10)||1
+      });
     }
 
-    body {
-      background-color: #f1f2f4;
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 16px;
+    /* AddPaymentInfo */
+    if(ev==='addpaymentinfo'){
+      window.fbTrackAddPaymentInfo({
+        content_name: params.get('product')   || document.title,
+        content_id:   params.get('product_id')|| '',
+        value:        parseFloat(params.get('value'))||0,
+        currency:     params.get('currency')  || 'BRL'
+      });
     }
 
-    h1 {
-      color: #202124;
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 1.3;
-      text-align: center;
-      max-width: 480px;
-      margin-bottom: 40px;
+    /* CompleteRegistration */
+    if(ev==='completeregistration'){
+      window.fbTrackCompleteRegistration({
+        content_name: params.get('form')   || 'registration',
+        status:       params.get('status') || 'completed',
+        value:        parseFloat(params.get('value'))||0,
+        currency:     params.get('currency')|| 'BRL'
+      });
     }
 
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
+    /* Contact */
+    if(ev==='contact'){
+      window.fbTrackContact({
+        content_name:     params.get('method')   || 'general',
+        content_category: params.get('category') || 'contact'
+      });
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 20px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+    /* Subscribe */
+    if(ev==='subscribe'){
+      window.fbTrackSubscribe({
+        content_name: params.get('plan')       || 'subscription',
+        content_id:   params.get('plan_id')    || '',
+        value:        parseFloat(params.get('value'))||0,
+        currency:     params.get('currency')   || 'BRL'
+      });
     }
+  })();
 
-    .checkbox-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+  /* ──────────────────────────────────────────────
+     8. AUTO-DETECT CONTACT LINKS
+        Dispara Contact em cliques em links de WhatsApp,
+        Telegram, mailto:, tel:, etc.
+     ────────────────────────────────────────────── */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('a[href]');
+    if(!el)return;
+    var href=(el.href||'').toLowerCase();
+    var method=null;
+    if(href.indexOf('wa.me')!==-1||href.indexOf('whatsapp')!==-1) method='whatsapp';
+    else if(href.indexOf('t.me')!==-1||href.indexOf('telegram')!==-1) method='telegram';
+    else if(href.indexOf('mailto:')===0) method='email';
+    else if(href.indexOf('tel:')===0) method='phone';
+    if(method){
+      window.fbTrackContact({
+        content_name: method,
+        content_category: 'contact_link'
+      });
     }
+  });
 
-    .checkbox-box {
-      width: 28px;
-      height: 28px;
-      border: 2px solid #9ca3af;
-      border-radius: 2px;
-      background-color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: border-color 0.2s ease;
-    }
+})();
+</script>
 
-    .checkbox-box.checked {
-      border-color: #4285f4;
-    }
-
-    .checkbox-box svg {
-      display: none;
-    }
-
-    .checkbox-box.checked svg {
-      display: block;
-    }
-
-    .checkbox-label {
-      color: #202124;
-      font-size: 16px;
-    }
-
-    .recaptcha-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .recaptcha-brand svg {
-      width: 36px;
-      height: 36px;
-    }
-
-    .recaptcha-text {
-      margin-top: 4px;
-      font-size: 11px;
-      color: #6b7280;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid #e5e7eb;
-      margin: 0;
-    }
-
-    .footer {
-      display: flex;
-      align-items: center;
-      padding: 10px 20px;
-    }
-
-    .footer a {
-      color: #6b7280;
-      font-size: 11px;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
-    .footer .sep {
-      color: #6b7280;
-      font-size: 11px;
-      margin: 0 8px;
-    }
-  </style>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;color:#fff;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{min-height:100vh}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;background-image:radial-gradient(circle,#fff 0,#fff .5px,transparent .5px);background-size:3px 3px}
+  .edge-dot{position:fixed;top:26px;width:4px;height:4px;border-radius:50%;background:#ff2b2b;opacity:.8;pointer-events:none;z-index:1}
+  .edge-dot.l{left:max(14px,calc(50% - 240px + 14px))}
+  .edge-dot.r{right:max(14px,calc(50% - 240px + 14px))}
+  .page{width:100%;max-width:480px;min-height:100vh;margin:0 auto;padding:clamp(28px,8vw,44px) clamp(16px,5vw,20px) calc(88px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 120% 55% at 50% 0%,#2a0a0a 0%,#0a0a0a 55%,#070707 100%);background-color:#0a0a0a;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,4vw,18px);overflow:hidden}
+  .topline{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:clamp(12px,3.2vw,13px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff5a5a;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  .blink{position:relative;width:9px;height:9px;border-radius:50%;background:#ff2b2b;flex:none;animation:blink 1s steps(1,end) infinite}
+  .blink::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:0 0 0 0 rgba(255,43,43,.6);border:1px solid rgba(255,43,43,.7);animation:ring 1.6s ease-out infinite}
+  @keyframes blink{0%{opacity:1}50%{opacity:.12}100%{opacity:.12}}
+  @keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+  h1{position:relative;z-index:3;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(32px,9vw,44px);line-height:1.08;letter-spacing:-.5px;text-align:center;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  h1 em{font-style:italic;color:#ff5a5a}
+  .vsl{position:relative;z-index:3;width:100%;margin:0 auto;padding:0;border-radius:16px;border:1px solid rgba(255,59,59,.55);overflow:hidden;background:#0c0606;box-shadow:0 0 38px rgba(255,43,43,.28),0 0 90px rgba(255,43,43,.12)}
+  .vsl > [id$="_wrapper"]{width:100% !important;max-width:none !important;margin:0 !important}
+  .vsl iframe{display:block;border:0;width:100%;height:100%;border-radius:15px}
+  .tag{position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;background:#ff2b2b;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+  .pill{position:absolute;right:12px;bottom:12px;z-index:2;pointer-events:none;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .sub{position:relative;z-index:3;font-size:clamp(15px,4.2vw,18px);font-weight:500;line-height:1.6;color:#e6e6e6;text-align:center;max-width:400px;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  .sub b{color:#fff;font-weight:600}
+  .proof{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;font-size:clamp(14px,3.8vw,15px);font-weight:500;color:#e6e6e6;text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  .proof .stars{color:#ffb347;letter-spacing:2px;font-size:clamp(14px,3.8vw,15px)}
+  .proof b{color:#fff;font-weight:700}
+  .seal{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(11px,3vw,12px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff5a5a;text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  .seal i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid #ff3b3b;border-radius:50%;font-style:normal;font-size:10.5px;font-weight:700;color:#ff5a5a;flex:none}
+  .bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:10;background:rgba(10,10,10,.96);border-top:1px solid #262626;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));font-size:13px;font-weight:500;color:#e6e6e6;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)}
+  .bar #cd{color:#ff5a5a;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+</style>
 </head>
 <body>
-  <h1>Por favor, confirme que você não é um robô para continuar</h1>
-
-  <div class="card">
-    <div class="checkbox-row" id="verifyRow">
-      <div class="checkbox-left">
-        <div class="checkbox-box" id="checkboxBox">
-          <!-- Check icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
-        <span class="checkbox-label">Não sou um robô</span>
-      </div>
-
-      <div class="recaptcha-brand">
-        <!-- Shield icon -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        <span class="recaptcha-text">reCAPTCHA</span>
-      </div>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="footer">
-      <a href="#">Privacidade</a>
-      <span class="sep">-</span>
-      <a href="#">Termos</a>
-    </div>
+<!-- Meta Pixel noscript fallback -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1916988783079343&ev=PageView&noscript=1"/></noscript>
+<div class="grain"></div>
+<div class="edge-dot l"></div>
+<div class="edge-dot r"></div>
+<div class="page">
+  <div class="topline"><span class="blink"></span><span>NÃO SAIA DESSA PÁGINA</span></div>
+  <h1>Trancamos a porta<br>e deixamos a<br><em>câmera ligada</em></h1>
+  <div class="vsl">
+    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script> <div id="ifr_6b14848640cbcfe1234196b6_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> <div style="position: relative; padding: 177.77777777777777% 0 0 0;" id="ifr_6b14848640cbcfe1234196b6_aspect"> <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6b14848640cbcfe1234196b6" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/5040c2bc-e82f-49ea-84cc-c7305ec6bd09/players/6b14848640cbcfe1234196b6/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> </div> </div>
+    <div class="tag">NOVO HOJE</div>
+    <div class="pill">02:47</div>
   </div>
-
-  <script>
-    const verifyRow = document.getElementById('verifyRow');
-    const checkboxBox = document.getElementById('checkboxBox');
-
-    verifyRow.addEventListener('click', function () {
-      if (checkboxBox.classList.contains('checked')) return;
-
-      checkboxBox.classList.add('checked');
-
-      setTimeout(function () {
-        window.location.href = 'https://cam2vsl.vercel.app/';
-      }, 1200);
-    });
-  </script>
+  <p class="sub">Eu e as minhas quatro amigas gravamos tudo. <b>Só o que a gente faz quando ninguém está vendo.</b></p>
+  <div class="proof"><span class="stars">★★★★★</span><span><b>+1300</b> assinantes</span><span><b>+4</b> vagas hoje</span></div>
+  <div class="seal"><i>18</i><span>CONTEÚDO ADULTO · MAIORIDADE</span></div>
+</div>
+<div class="bar"><span>O vídeo sai do ar em</span><span id="cd">03:00</span></div>
+<script>
+(function(){
+  var t=180,el=document.getElementById('cd');
+  function p(n){return n<10?'0'+n:''+n}
+  function r(){el.textContent=p(Math.floor(t/60))+':'+p(t%60)}
+  r();
+  var i=setInterval(function(){
+    if(t>0){t--;r()}
+    if(t<=0){clearInterval(i)}
+  },1000);
+})();
+</script>
 </body>
 </html>
